@@ -1,0 +1,489 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===============================
+   MODERN ACADEMIC COLOR SYSTEM
+================================ */
+:root {
+    --bg: #FFE6EA;
+
+    --nav-dark: #2E3A59;
+    --nav-light: #3F4E6C;
+
+    --card-bg: rgba(255,255,255,0.75);
+    --card-border: rgba(255,255,255,0.4);
+
+    --accent-main: #9D3C5F;
+    --accent-soft: #F1B5C6;
+    --accent-line: #E38AA6;
+
+    --text-main: #2A2A2A;
+    --text-muted: #555;
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #FFE6EA, #FFF3F6);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ===============================
+   NAVIGATION BAR (FIXED)
+================================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--nav-dark), var(--nav-light));
+    color: white;
+
+    position: relative;
+    overflow: visible;     /* 🔥 FIX */
+    z-index: 1000;         /* 🔥 FIX */
+}
+
+.nav-left h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 600;
+}
+
+/* MENU */
+.nav-menu {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+.nav-menu a,
+.dropbtn {
+    color: white;
+    font-size: 0.95rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.nav-menu a:hover,
+.dropbtn:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   DROPDOWN MENU (FULLY FIXED)
+================================ */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+
+    background: white;
+    min-width: 260px;
+    max-height: 70vh;
+    overflow-y: auto;
+
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+
+    display: none;
+    flex-direction: column;
+
+    z-index: 9999; /* 🔥 stays on top */
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 14px 18px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dropdown-content a:hover {
+    background: #F7F2F4;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero {
+    height: 60vh;
+    background-image: url('images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(46,58,89,0.65),
+        rgba(46,58,89,0.55)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 8vw;
+    color: white;
+}
+
+.hero-overlay h2 {
+    font-size: 3.2rem;
+    margin-bottom: 12px;
+}
+
+.hero-overlay p {
+    font-size: 1.3rem;
+    max-width: 620px;
+}
+
+/* ===============================
+   SECTIONS
+================================ */
+.section {
+    padding: 36px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section h2 {
+    width: 90%;
+    font-size: 2.7rem;
+    color: var(--nav-dark);
+    border-bottom: 4px solid var(--accent-line);
+    margin-bottom: 26px;
+}
+
+/* ===============================
+   CARD CONTAINER
+================================ */
+.card-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+/* ===============================
+   GLASS-STYLE CARDS
+================================ */
+.card {
+    width: 88vw;
+    max-width: 1300px;
+    padding: 38px 54px;
+
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.12),
+        inset 0 0 0 1px rgba(255,255,255,0.2);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+}
+
+/* ===============================
+   CARD TEXT
+================================ */
+.card h3 {
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+    color: var(--accent-main);
+}
+
+.card p,
+.card ul,
+.card ol {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+}
+
+/* ===============================
+   LAB CARD
+================================ */
+.lab-card {
+    border-left: 6px solid var(--accent-main);
+}
+
+/* ===============================
+   CAROUSEL
+================================ */
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.horizontal-scroll {
+    display: flex;
+    gap: 36px;
+    padding: 24px 5vw 44px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===============================
+   CHAPTER SLIDES
+================================ */
+.chapter-card {
+    flex: 0 0 86vw;
+    height: 420px;
+    background-size: 115%;
+    background-position: center;
+    position: relative;
+    border-radius: 22px;
+    scroll-snap-align: center;
+}
+
+.chapter-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(30,30,50,0.65);
+    border-radius: 22px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.overlay h3 {
+    font-size: 2.3rem;
+    color: white;
+}
+
+.overlay p {
+    font-size: 1.3rem;
+    color: #F5F5F5;
+}
+
+/* ===============================
+   CAROUSEL BUTTONS
+================================ */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--accent-main);
+    color: white;
+    font-size: 2.1rem;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* ===============================
+   DOTS
+================================ */
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.dots span {
+    width: 12px;
+    height: 12px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+}
+
+.dots span.active {
+    background: var(--accent-main);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+    background: var(--nav-dark);
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+/* ===============================
+   MOBILE FIXES (DROPDOWN SAFE)
+================================ */
+@media (max-width: 768px) {
+
+    .dropdown-content {
+        position: fixed;
+        top: 64px;
+        left: 10px;
+        right: 10px;
+        max-height: calc(100vh - 80px);
+        border-radius: 18px;
+    }
+
+    .hero {
+        height: 40vh;
+    }
+
+    .hero-overlay h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-overlay p {
+        font-size: 1.1rem;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+    }
+
+    .card {
+        width: 94vw;
+        padding: 26px 22px;
+    }
+
+    .card h3 {
+        font-size: 1.35rem;
+    }
+
+    .card p {
+        font-size: 1.02rem;
+    }
+
+    .chapter-card {
+        height: 320px;
+    }
+
+    .overlay h3 {
+        font-size: 1.8rem;
+    }
+
+    .overlay p {
+        font-size: 1.1rem;
+    }
+}
+/* ===============================
+   HAMBURGER BUTTON
+================================ */
+.hamburger {
+    width: 30px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hamburger span {
+    height: 3px;
+    background: white;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+/* ===============================
+   SLIDE-OUT MENU
+================================ */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100vh;
+
+    background: linear-gradient(180deg, #2E3A59, #3F4E6C);
+    color: white;
+
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    transition: right 0.35s ease;
+    z-index: 9999;
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+/* Close button */
+.close-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Menu links */
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+.side-menu a:hover {
+    text-decoration: underline;
+}
+
+/* Menu groups */
+.menu-group {
+    margin-top: 12px;
+}
+
+.menu-group p {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #F1B5C6;
+    margin-bottom: 6px;
+}
+
+/* ===============================
+   DESKTOP VISIBILITY
+================================ */
+@media (min-width: 769px) {
+    .hamburger {
+        display: flex;
+    }
+}
+

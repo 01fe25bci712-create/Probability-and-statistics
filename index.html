@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Probability and Statistics Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-left">
+        <h1>Probability and Statistics Portfolio</h1>
+    </div>
+
+<!-- HAMBURGER BUTTON -->
+<div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- SLIDE MENU -->
+<div class="side-menu" id="sideMenu">
+
+    <button class="close-btn" onclick="toggleMenu()">✕</button>
+
+    <a href="index.html">Home</a>
+
+    <div class="menu-group">
+        <p>Chapters</p>
+        <a href="chapters/chapter1.html">Chapter 1 – Description of Data</a><br>
+        <a href="chapters/chapter2.html">Chapter 2 – Probability</a><br>
+        <a href="chapters/chapter3.html">Chapter 3 – Random Variables</a><br>
+        <a href="chapters/chapter4.html">Chapter 4 – Statistical Inference</a><br>
+    </div>
+
+    <div class="menu-group">
+        <p>Laboratory</p>
+        <a href="lab/lab1.html">Lab 1 – Data Analysis</a><br>
+        <a href="lab/lab2.html">Lab 2 – Central Tendency</a><br>
+        <a href="lab/lab3.html">Lab 3 – Tower of Hanoi</a>
+    </div>
+
+</div>
+
+</header>
+
+<!-- HEADER IMAGE -->
+<section class="hero">
+    <div class="hero-overlay">
+        <h2>Welcome</h2>
+        <p>This is portfolio showcasing concepts, chapters, and laboratory work</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+    <h2>About Me</h2>
+    <div class="card-container">
+        <div class="card">
+            <p>I am Sagar P. Malakotagi, a second-year Computer Science (Artificial Intelligence) undergraduate at KLE Technological University, BVB Campus, Hubballi, Karnataka.<br>
+
+Technology has always intrigued me—not just for what it is, but for what it can do. Over time, this interest shaped my decision to pursue software development, where I aim to design practical, impactful solutions that address real-world challenges and add value to people’s lives.<br>
+
+My academic journey is driven by a strong desire to continuously improve my skills in programming, logical thinking, and software engineering fundamentals. I enjoy exploring emerging technologies and working alongside motivated individuals, as collaboration and innovation play a key role in achieving meaningful outcomes.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- COURSE -->
+<section class="section">
+    <h2>Course Details</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Probability and Statistics</h3>
+            <p>
+                <strong>Course Code:</strong> 25EMAB233<br>
+                <strong>Faculty:</strong> DR.GURURAJ BHADRI, KLE TECNOLOGICAL UNIVERSITY
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- GOALS -->
+<section class="section">
+    <h2>Goals Achieved</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Course Outcome Summary</h3>
+            <p>
+                • Strong understanding of descriptive statistics and visualization.<br>
+                • Applied probability laws and distributions.<br>
+                • Practical experience with hypothesis testing and inference.<br>
+                • Improved analytical and data-driven skills.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CHAPTERS CAROUSEL -->
+<section class="section">
+    <h2>Course Chapters</h2>
+
+    <div class="carousel-wrapper">
+        <button class="nav-btn left" onclick="scrollCarousel(-1)">&#10094;</button>
+
+        <div class="horizontal-scroll" id="chapterCarousel">
+
+            <div class="card chapter-card"
+                 style="background-image:url('images/chapter1.png')"
+                 onclick="goTo('chapters/chapter1.html')">
+                <div class="overlay">
+                    <h3>Chapter 1</h3>
+                    <p>what is Data?, Type of Variables, mean, weighted mean, median, mode, Quartiles, Variance, 
+Coefficient of variation, skewness, Histogram, Box plots.</p>
+                </div>
+            </div>
+
+            <div class="card chapter-card"
+                 style="background-image:url('images/chapter2.jpg')"
+                 onclick="goTo('chapters/chapter2.html')">
+                <div class="overlay">
+                    <h3>Chapter 2</h3>
+                    <p>Definition, Interpretation of probability value, addition rule, multiplication rule, Bayes’ rule. </p>
+                </div>
+            </div>
+
+            <div class="card chapter-card"
+                 style="background-image:url('images/chapter3.jpg')"
+                 onclick="goTo('chapters/chapter3.html')">
+                <div class="overlay">
+                    <h3>Chapter 3</h3>
+                    <p>Random variables, simple Examples, Discrete and continuous random variables; Theoretical 
+distributions: Binomial, Poisson, Normal.</p>
+                </div>
+            </div>
+
+            <div class="card chapter-card"
+                 style="background-image:url('images/chapter4.jpg')"
+                 onclick="goTo('chapters/chapter4.html')">
+                <div class="overlay">
+                    <h3>Chapter 4</h3>
+                    <p>Basic terminologies of testing hypothesis, Confidence interval, Sample size determination, Hypothesis 
+test for proportions, means (single and differences).</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="nav-btn right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+
+    <div class="dots" id="carouselDots"></div>
+</section>
+
+<!-- LAB -->
+<section class="section">
+    <h2>Lab</h2>
+
+    <div class="card-container">
+
+        <!-- LAB ESSENTIALS CARD -->
+        <div class="card">
+            <h3>Lab purposes</h3>
+            <p>
+Purpose of the Lab
+
+The lab is designed to bridge theory and real-world data analysis using Python. Students learn how to:<br>
+
+1.Handle real datasets.<br>
+
+2.Visualize data<br>
+
+3.Apply probability distributions<br>
+
+4.Perform hypothesis testing<br>
+
+5.Interpret statistical results
+            </p>
+        </div>
+
+        <!-- LABORATORY CARD -->
+        <div class="card lab-card" onclick="goTo('lab/lab.html')">
+            <h3>Probability & Statistics Lab</h3>
+            <p>click to view lab notes..!</p>
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    © 2025 Probability and Statistics Portfolio
+</footer>
+
+<script>
+const carousel = document.getElementById("chapterCarousel");
+const cards = document.querySelectorAll(".chapter-card");
+const dotsContainer = document.getElementById("carouselDots");
+let currentIndex = 0;
+
+cards.forEach((_, i) => {
+    const dot = document.createElement("span");
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+});
+updateDots();
+
+function scrollCarousel(dir) {
+    currentIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + dir));
+    goToSlide(currentIndex);
+}
+
+function goToSlide(i) {
+    cards[i].scrollIntoView({ behavior: "smooth", inline: "center" });
+    currentIndex = i;
+    updateDots();
+}
+
+function updateDots() {
+    [...dotsContainer.children].forEach((d, i) =>
+        d.classList.toggle("active", i === currentIndex)
+    );
+}
+
+carousel.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const offset = rect.left / window.innerWidth * 40;
+        card.style.backgroundPosition = `${50 - offset}% center`;
+    });
+});
+
+function goTo(page) {
+    window.location.href = page;
+}
+</script>
+<script>
+function toggleMenu() {
+    document.getElementById("sideMenu").classList.toggle("open");
+}
+</script>
+
+
+</body>
+</html>
